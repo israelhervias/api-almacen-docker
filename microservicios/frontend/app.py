@@ -10,19 +10,19 @@ import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:1234").rstrip("/")
 
-st.set_page_config(page_title="Inventario del almac?n", layout="wide")
-st.title("Inventario del almac?n")
-st.button("Actualizar cat?logo")
+st.set_page_config(page_title="Inventario del almacén", layout="wide")
+st.title("Inventario del almacén")
+st.button("Actualizar catálogo")
 
 try:
     with urlopen(f"{API_URL}/almacen/productos", timeout=5) as respuesta:
         productos = json.load(respuesta, parse_float=Decimal)
 except (URLError, TimeoutError, ValueError):
-    st.error("No se pudo consultar el cat?logo. Comprueba que la API est? disponible.")
+    st.error("No se pudo consultar el catálogo. Comprueba que la API está disponible.")
     st.stop()
 
 categorias = sorted({producto["categoria"] for producto in productos if producto["categoria"]})
-seleccion = st.multiselect("Categor?as", categorias)
+seleccion = st.multiselect("Categorías", categorias)
 if seleccion:
     productos = [producto for producto in productos if producto["categoria"] in seleccion]
 
@@ -43,21 +43,21 @@ if not productos:
 stock_por_categoria = defaultdict(int)
 filas = []
 for producto in productos:
-    categoria = producto["categoria"] or "Sin categor?a"
+    categoria = producto["categoria"] or "Sin categoría"
     stock_por_categoria[categoria] += producto["stock"]
     filas.append({
         "Producto": producto["nombre"],
-        "Categor?a": categoria,
+        "Categoría": categoria,
         "Precio": float(producto["precio"]),
         "Stock": producto["stock"],
     })
 
-st.subheader("Stock por categor?a")
+st.subheader("Stock por categoría")
 st.bar_chart(
-    [{"Categor?a": categoria, "Unidades": stock} for categoria, stock in stock_por_categoria.items()],
-    x="Categor?a",
+    [{"Categoría": categoria, "Unidades": stock} for categoria, stock in stock_por_categoria.items()],
+    x="Categoría",
     y="Unidades",
 )
 
-st.subheader("Cat?logo")
+st.subheader("Catálogo")
 st.dataframe(filas, hide_index=True)
