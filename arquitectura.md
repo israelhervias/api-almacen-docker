@@ -8,13 +8,14 @@ flowchart LR
     Pedidos["Pedidos · API REST"]
     Historial[("PostgreSQL · pedidos,<br/>líneas e historial")]
     Vistas["Vistas SQL · métricas"]
-    Panel["Panel de negocio"]
+    Panel["Panel de negocio ? Streamlit"]
     Cliente -->|"CRUD de productos"| Almacen
     Almacen <-->|"Lee y escribe catálogo"| Catalogo
     Cliente -->|"Gestiona pedidos"| Pedidos
     Pedidos -->|"Consulta catálogo"| Almacen
     Pedidos -->|"Registra pedidos y transiciones"| Historial
-    Historial --> Vistas --> Panel
+    Historial --> Vistas -->|"M?tricas de pedidos previstas"| Panel
+    Almacen -->|"Cat?logo e inventario"| Panel
     Cliente -->|"Consulta indicadores"| Panel
 ```
 

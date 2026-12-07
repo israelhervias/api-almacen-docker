@@ -7,7 +7,7 @@ from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Response, status
 from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, StringConstraints
-from sqlalchemy import CheckConstraint, Numeric, String, Uuid, create_engine, select
+from sqlalchemy import CheckConstraint, Numeric, String, URL, Uuid, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -48,7 +48,21 @@ class ProductoSalida(ProductoEntrada):
     id: UUID
 
 
-engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+def obtener_url_bd() -> str | URL:
+    url = os.getenv("DATABASE_URL")
+    if url:
+        return url
+    return URL.create(
+        "postgresql+psycopg2",
+        username=os.environ["POSTGRES_USER"],
+        password=os.environ["POSTGRES_PASSWORD"],
+        host=os.getenv("DB_HOST", "db"),
+        port=5432,
+        database=os.environ["POSTGRES_DB"],
+    )
+
+
+engine = create_engine(obtener_url_bd(), pool_pre_ping=True)
 
 
 @asynccontextmanager

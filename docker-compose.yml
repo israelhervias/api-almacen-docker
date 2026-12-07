@@ -1,10 +1,10 @@
 services:
   almacen:
-    build: .
+    build: ./microservicios/almacen
     ports:
       - "1234:1234"
-    environment:
-      DATABASE_URL: postgresql+psycopg2://almacen:almacen_local@db:5432/almacen
+    env_file:
+      - ./microservicios/db/db.env
     depends_on:
       db:
         condition: service_healthy
@@ -16,17 +16,38 @@ services:
 
   db:
     image: postgres:16
-    environment:
-      POSTGRES_DB: almacen
-      POSTGRES_USER: almacen
-      POSTGRES_PASSWORD: almacen_local
+    env_file:
+      - ./microservicios/db/db.env
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "almacen", "-d", "almacen"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 3s
       retries: 10
     volumes:
       - datos_almacen:/var/lib/postgresql/data
+
+  frontend:
+    build: ./microservicios/frontend
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://almacen:1234
+    depends_on:
+      almacen:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  tests:
+    profiles: [test]
+    build:
+      context: ./microservicios/almacen
+      target: test
+    environment:
+      DATABASE_URL: sqlite://
 
 volumes:
   datos_almacen:
