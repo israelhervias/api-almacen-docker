@@ -5,7 +5,7 @@ Catálogo con FastAPI, SQLAlchemy y PostgreSQL. El [documento de arquitectura](a
 ## Estructura
 
 - `microservicios/almacen/` contiene la API y sus tests.
-- `microservicios/db/` contiene la plantilla de configuraci?n de PostgreSQL.
+- `microservicios/db/` contiene la plantilla de configuración de PostgreSQL.
 - `microservicios/frontend/` contiene el panel de Streamlit.
 
 ## Arranque
@@ -16,7 +16,7 @@ En un entorno nuevo, copia la plantilla y edita `POSTGRES_PASSWORD` en la copia 
 Copy-Item microservicios/db/db.env.example microservicios/db/db.env
 ```
 
-Git ignora `db.env`. Compose lo usa para configurar PostgreSQL y conectar la API. Si reutilizas un volumen existente, usa las credenciales con las que se inicializ?. Para rotar una contrase?a existente hay que cambiarla tambi?n en PostgreSQL.
+Git ignora `db.env`. Compose lo usa para configurar PostgreSQL y conectar la API. Si reutilizas un volumen existente, usa las credenciales con las que se inicializó. Para rotar una contraseña existente hay que cambiarla también en PostgreSQL.
 
 
 ```powershell
@@ -44,7 +44,7 @@ Abre [Streamlit](http://localhost:8501). El panel muestra productos, unidades en
 docker compose run --build --rm tests
 ```
 
-Pytest comprueba el CRUD, las validaciones, los errores y la documentaci?n OpenAPI. Cada test utiliza una base SQLite temporal y puede ejecutarse con los servicios apagados. La prueba manual de abajo comprueba también el flujo con PostgreSQL y el volumen de Docker.
+Pytest comprueba el CRUD, las validaciones, los errores y la documentación OpenAPI. Cada test utiliza una base SQLite temporal y puede ejecutarse con los servicios apagados. La prueba manual de abajo comprueba también el flujo con PostgreSQL y el volumen de Docker.
 
 ## Prueba manual
 
