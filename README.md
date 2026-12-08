@@ -36,7 +36,7 @@ Abre [Swagger UI](http://localhost:1234/almacen/docs) o consulta el [contrato Op
 
 ## Panel de inventario
 
-Abre [Streamlit](http://localhost:8501). El panel muestra productos, unidades en stock, valor del inventario y productos agotados. Puedes filtrar por categor?a y recargar los datos desde la API. Las m?tricas de ventas, clientes y entregas requieren el servicio de Pedidos descrito en la arquitectura.
+Abre [Streamlit](http://localhost:8501). El panel muestra productos, unidades en stock, valor del inventario y productos agotados. Puedes filtrar por categoría y recargar los datos desde la API. Las métricas de ventas, clientes y entregas requieren el servicio de Pedidos descrito en la arquitectura.
 
 ## Tests de la API
 
@@ -44,7 +44,7 @@ Abre [Streamlit](http://localhost:8501). El panel muestra productos, unidades en
 docker compose run --build --rm tests
 ```
 
-Pytest comprueba el CRUD, las validaciones, los errores y la documentaci?n OpenAPI. Cada test utiliza una base SQLite temporal y puede ejecutarse con los servicios apagados. La prueba manual de abajo comprueba tambi?n el flujo con PostgreSQL y el volumen de Docker.
+Pytest comprueba el CRUD, las validaciones, los errores y la documentaci?n OpenAPI. Cada test utiliza una base SQLite temporal y puede ejecutarse con los servicios apagados. La prueba manual de abajo comprueba también el flujo con PostgreSQL y el volumen de Docker.
 
 ## Prueba manual
 
